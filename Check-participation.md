@@ -13,7 +13,7 @@ The example below assumes that mortimer runs locally on `http://127.0.0.1:5000`.
 In practice, you will have to replace this base path with Mortimers
 actual address.
 
-#### Register a participation
+## Register a participation
 
 To register a participation, you send a post request with the used alias
 and the experiment ID. For example, using Python's `requests` librarby:
@@ -34,7 +34,7 @@ might have already been associated with the given alias.
 200
 ```
 
-#### Check participation
+## Check participation
 
 To check, whether a participant has been registered in a specific
 experiment, you send a get request with the participant's alias and
