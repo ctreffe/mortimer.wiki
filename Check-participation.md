@@ -25,15 +25,23 @@ and the experiment ID. For example, using Python's `requests` librarby:
 ```
 
 You can check for success by accessing the request object's status code.
-A value of `200` indicates success. A value of `400` can mean several
-things. First, you could have sent insufficient data (for example, only an 
-alias but no experiment id). Second, the experiment ID that you sent
-might have already been associated with the given alias.
+A value of `200` indicates a successful request. A value of `400` means that you have 
+sent insufficient data (for example, only an 
+alias but no experiment id). 
 
 ```python
 >>> r.status_code
 200
 ```
+
+If the request was successful, you can investigate the text of the response, which will
+show either 'success' or 'already registered'.
+
+```python
+>>> r.text
+'success'
+```
+
 
 ## Check participation
 
@@ -59,7 +67,7 @@ data (for example, only an alias but no experiment id).
 Next, if the request was successful, you can investigate the text of the 
 response. A response of `'true'` means that the alias has been registered
 for the experiment. A response of `'false'` means that it has not been
-registered.
+registered (or that the alias was not found at all).
 
 ```python
 >>> r.text
