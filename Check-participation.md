@@ -7,7 +7,8 @@ does not offer any graphical user interface.
 We implemented this in a way that allows a maximal level of data protection:
 You can only check, whether a specific alias is associated with a 
 specific experiment, which means you need to know both the alias and the
-experiment id.
+experiment id. In the database, we only save a hash of the alias.
+Commonly, you will want to use the email address as the alias.
 
 The example below assumes that mortimer runs locally on `http://127.0.0.1:5000`.
 In practice, you will have to replace this base path with Mortimers
@@ -20,7 +21,7 @@ and the experiment ID. For example, using Python's `requests` librarby:
 
 ```python
 >>> import requests
->>> r = requests.post("http://127.0.0.1:5000/participation", data={"alias": "user1", "exp_id": "123"})
+>>> r = requests.post("http://127.0.0.1:5000/participation", data={"alias": "user1@mail.com", "exp_id": "123"})
 ```
 
 You can check for success by accessing the request object's status code.
@@ -42,7 +43,7 @@ the experiment id as url parameters. For example, again using Python's
 `requests` library:
 
 ```python
->>> r = requests.get("http://127.0.0.1:5000/participation", params={"alias": "user1", "exp_id": "123"})
+>>> r = requests.get("http://127.0.0.1:5000/participation", params={"alias": "user1@mail.com", "exp_id": "123"})
 ```
 
 With this request, you can first check, whether the request was successful
