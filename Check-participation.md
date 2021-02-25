@@ -10,6 +10,10 @@ specific experiment, which means you need to know both the alias and the
 experiment id. In the database, we only save a hash of the alias.
 Commonly, you will want to use the email address as the alias.
 
+One of the things that is special about this is the fact, that participation
+can be checked *across* different mortimer users (*if you know the experiment id*, 
+which you can only get from an experiment's owner).
+
 The example below assumes that mortimer runs locally on `http://127.0.0.1:5000`.
 In practice, you will have to replace this base path with Mortimers
 actual address.
