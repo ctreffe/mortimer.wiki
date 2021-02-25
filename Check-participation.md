@@ -35,7 +35,7 @@ alias but no experiment id).
 ```
 
 If the request was successful, you can investigate the text of the response, which will
-show either 'success' or 'already registered'.
+show either `'success'` or `'already registered'`.
 
 ```python
 >>> r.text
