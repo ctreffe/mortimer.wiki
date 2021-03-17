@@ -64,7 +64,7 @@ request was successful. A value of `400` means that you have sent insufficient
 data (for example, only an alias but no experiment id).
 
 ```python
->>> r.status_text
+>>> r.status_code
 200
 ```
 
