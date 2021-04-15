@@ -1,10 +1,15 @@
 Starting from v0.8.1, Mortimer allows experimenters to check, whether partcipants have
 participated in a specific experiment through the route `/participation`.
 
+*Changed in v0.8.4*: When registering a participant, you must now provide
+the experiment version. When checking participation, you can still omit
+the experiment version. In this case, the check tells you whether the
+participant has been registered for *any* version of the experiment.
+
 This feature will be generally used from within alfred3 experiments. It
 does not offer any graphical user interface.
 
-We implemented this in a way that allows a maximal level of data protection:
+We implemented this in a way that allows for a maximal level of data protection:
 You can only check, whether a specific alias is associated with a 
 specific experiment, which means you need to know both the alias and the
 experiment id. In the database, we only save a hash of the alias.
@@ -25,21 +30,21 @@ and the experiment ID. For example, using Python's `requests` librarby:
 
 ```python
 >>> import requests
->>> r = requests.post("http://127.0.0.1:5000/participation", data={"alias": "user1@mail.com", "exp_id": "123"})
+>>> r = requests.post("http://127.0.0.1:5000/participation", data={"alias": "user1@mail.com", "exp_id": "123", "exp_version": "1"})
 ```
 
 You can check for success by accessing the request object's status code.
-A value of `200` indicates a successful request. A value of `400` means that you have 
-sent insufficient data (for example, only an 
-alias but no experiment id). 
+A value of `201` indicates a successful registration, a value of `200` indicates 
+that the participant had already been registered, and a value of `400` means that you have 
+sent insufficient data (for example, only an alias but no experiment id). 
 
 ```python
 >>> r.status_code
-200
+201
 ```
 
-If the request was successful, you can investigate the text of the response, which will
-show either `'success'` or `'already registered'`.
+You can investigate the text of the response, which will
+show either `'success'` or `'already registered'` for the status codes `200` and `201`. 
 
 ```python
 >>> r.text
