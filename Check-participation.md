@@ -56,7 +56,7 @@ show either `'success'` or `'already registered'` for the status codes `200` and
 
 To check, whether a participant has been registered in a specific
 experiment, you send a get request with the participant's alias and
-the experiment id as url parameters. For example, again using Python's
+the experiment id as url parameters. Optionally, you can send a specific experiment version as well. For example, again using Python's
 `requests` library:
 
 ```python
@@ -82,3 +82,8 @@ registered (or that the alias was not found at all).
 >>> r.text
 'true'
 ```
+
+## Quick overview
+
+1. Register participants with an alias, an experiment ID and a specific experiment version
+2. Check participation with an alias and an experiment ID. Optionally specifiy an experiment version.
